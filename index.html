@@ -26,7 +26,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 /* 포트폴리오 표지와 같은 옅은 종이 질감 */
-html,body{background:#fff url("images/site/paper.jpg") center/cover fixed;color:var(--ink)}
+html,body{background:#fff url("site/paper.jpg") center/cover fixed;color:var(--ink)}
 body{
   font-family:"KJ Hangul","IBM Plex Sans KR","Helvetica Neue",Arial,sans-serif;
   font-size:var(--fs);font-weight:500;line-height:1.1;
@@ -58,7 +58,7 @@ body:not([data-page="home"]) header a:hover{color:var(--ink);opacity:1}
 }
 .bigname a{pointer-events:auto;transition:opacity .3s}
 /* ---------- 처음 화면 ---------- */
-#intro{position:fixed;inset:0;z-index:3000;background:#fff url("images/site/paper.jpg") center/cover;
+#intro{position:fixed;inset:0;z-index:3000;background:#fff url("site/paper.jpg") center/cover;
   display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .25s ease, visibility .25s}
 #intro .logo{transition:transform .6s cubic-bezier(.2,.7,.2,1)}           /* 마우스 따라 살짝 움직임 */
 #intro canvas{display:block;width:min(46vw,620px);height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
@@ -99,7 +99,7 @@ body:not([data-page="home"]) header a:hover{color:var(--ink);opacity:1}
 .viewall{width:16.666vw;padding-left:var(--pad);flex:none}
 
 /* ---------- 오버레이 공통 ---------- */
-.page{position:fixed;inset:0;z-index:20;background:#fff url("images/site/paper.jpg") center/cover;display:none}
+.page{position:fixed;inset:0;z-index:20;background:#fff url("site/paper.jpg") center/cover;display:none}
 .page.open{display:block}
 
 /* ---------- 마우스 따라다니는 라벨 (제목 + 작업 종류) ---------- */
@@ -213,7 +213,7 @@ body:not([data-page="home"]) header a:hover{color:var(--ink);opacity:1}
 #dshade{display:none}
 #work .wtrack.split .vdetail{opacity:0;pointer-events:none}
 #work .vdetail{transition:opacity .3s}
-#detail{position:fixed;top:0;right:0;bottom:0;width:50vw;z-index:61;background:#fff url("images/site/paper.jpg") center/cover;
+#detail{position:fixed;top:0;right:0;bottom:0;width:50vw;z-index:61;background:#fff url("site/paper.jpg") center/cover;
   box-shadow:-1px 0 0 rgba(0,0,0,.08);transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
 #detail.on{transform:none}
 #detail .dx{position:sticky;top:0;float:right;margin:var(--pad);z-index:2;font:inherit;font-size:11px;padding:4px 8px 5px;
@@ -410,7 +410,7 @@ body:has(#detail.on) #wDesc{opacity:0;pointer-events:none}
    type   : 작업 종류 (썸네일에 마우스 올리면 제목 아래에 표시, 예: UI/UX)
    desc   : 짧은 설명 (줄바꿈은 \n)
    credits: 크레딧 줄 목록
-   images : 사진 목록 — { src:"images/01-1.jpg", ratio:1.5 }  (ratio = 가로/세로)
+   images : 사진 목록 — { src:"01-1.jpg", ratio:1.5 }  (ratio = 가로/세로)
             src를 비워두면 회색 박스로 보여요. 첫 번째 사진이 메인 썸네일이 돼요.
    video  : (선택) 영상 링크. 사진 맨 뒤에 "▶ PLAY FILM" 칸이 생기고, 누르면 그 자리에서 재생돼요.
             누르기 전엔 영상을 불러오지 않아 가벼워요. 유튜브·비메오·mp4 가능 (그 외 링크는 새 탭으로 열림)
@@ -445,9 +445,9 @@ WORKS[0] = {
   // 01–12 3D 스틸 · 13–15 포스터 · 16–18 신문 · 19–20 전시 (ratio = 가로/세로)
   images:[1.778,1.778,1.778,1.778,1.778,1.778,1.793,1.778,1.778,1.778,1.778,1.778,
           1.481,1.481,1.333,.793,.793,.667,1.333,1.333]
-    .map((r,k)=>({src:`images/1984/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
+    .map((r,k)=>({src:`1984/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
   video:"videos/1984.mp4",
-  poster:"images/1984/02.jpg",          // 영상 칸 표지 (대표 이미지와 겹치지 않게 2번 사진)
+  poster:"1984/02.jpg",          // 영상 칸 표지 (대표 이미지와 겹치지 않게 2번 사진)
 };
 
 /* 02 — AKAI (202220264_김지연_2.pdf) */
@@ -464,9 +464,9 @@ WORKS[1] = {
   ],
   // 01–12 영상 스틸 · 13–14 도서관 · 15–16 캐릭터 시트 · 17 엔딩
   images:[1.793,1.793,1.791,1.791,1.793,1.791,1.791,1.793,1.791,1.791,1.779,1.791,.893,1.791,1.501,1.5,1.779]
-    .map((r,k)=>({src:`images/akai/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
+    .map((r,k)=>({src:`akai/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
   video:"videos/akai.mp4",
-  poster:"images/akai/02.jpg",          // 영상 칸 표지 (대표 이미지와 겹치지 않게 2번 사진)
+  poster:"akai/02.jpg",          // 영상 칸 표지 (대표 이미지와 겹치지 않게 2번 사진)
 };
 
 /* 03 — INSERT COIN (202220264_김지연_2.pdf) */
@@ -481,9 +481,9 @@ WORKS[2] = {
     "2026 Graduation Exhibition",
   ],
   images:[2.326,2.335,1.931,1.931,1.931,1.779]
-    .map((r,k)=>({src:`images/insert-coin/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
+    .map((r,k)=>({src:`insert-coin/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
   video:"videos/insert-coin.mp4",
-  poster:"images/insert-coin/01.jpg",
+  poster:"insert-coin/01.jpg",
 };
 
 /* 04 — EDITED SELF (01 = 대표 이미지 · 03–07은 상세 페이지 이미지에서 잘라낸 컷) */
@@ -500,9 +500,9 @@ WORKS[3] = {
   ],
   // 01 대표 · 02 설치 전경 · 03 화면 · 04 구성 · 05 렌더 · 06 워크플로우 · 07 출력
   images:[1.779,.75,1.782,1.091,2.135,2.719,1.611]
-    .map((r,k)=>({src:`images/edited-self/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
+    .map((r,k)=>({src:`edited-self/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
   video:"",
-  poster:"images/edited-self/01.jpg",
+  poster:"edited-self/01.jpg",
 };
 
 /* 05 — SAEMINIUM (01 = 대표 이미지) */
@@ -515,9 +515,9 @@ WORKS[4] = {
     "Concept & Art Direction: Kim Jiyeon (Gezeyon)",
   ],
   images:[.753,1,.753,.753,.753,.753,.827]
-    .map((r,k)=>({src:`images/saeminium/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
+    .map((r,k)=>({src:`saeminium/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
   video:"",
-  poster:"images/saeminium/01.jpg",
+  poster:"saeminium/01.jpg",
 };
 
 /* 06 — LEGO (01 = 대표 이미지) */
@@ -530,9 +530,9 @@ WORKS[5] = {
     "Concept & Art Direction: Kim Jiyeon (Gezeyon)",
   ],
   images:[1.779,1.779,1.779,1.773]
-    .map((r,k)=>({src:`images/lego/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
+    .map((r,k)=>({src:`lego/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
   video:"",
-  poster:"images/lego/01.jpg",
+  poster:"lego/01.jpg",
 };
 
 WORKS.length=3;            // 04 EDITED SELF · 05 SAEMINIUM · 06 LEGO 숨김 (데이터는 위에 남겨둠)
@@ -798,11 +798,11 @@ function closeFull(){
   if(fsEl()) (document.exitFullscreen||document.webkitExitFullscreen).call(document);
 }
 /* VIEW DETAIL 칸 내용: PDF와 같은 상세 페이지 (01 1984 · 02 AKAI · 03 INSERT COIN 순서) */
-const DW="images/w/";
+const DW="w/";
 const DETAILS=[
 { id:"1984", no:"01", title:"1984", type:"3D Title Sequence", typeKo:"3D 타이틀 시퀀스", date:"2026-11-30", dateDot:"2026. 11. 30",
   tools:["Cinema 4D","Octane Render","After Effects","Midjourney","Higgsfield"],
-  hero:DW+"1984/hero-1.jpg", film:"videos/1984.mp4", poster:"images/1984/02.jpg",
+  hero:DW+"1984/hero-1.jpg", film:"videos/1984.mp4", poster:"1984/02.jpg",
   overview:["조지 오웰의 소설 《1984》를 바탕으로, 감시와 정보 통제가 일상이 된 사회를 표현한 3D 타이틀 시퀀스입니다.",
             "원작 속 극단적인 디스토피아는 개인의 정보와 행동이 끊임없이 기록되고 관찰되는 오늘날의 현실과도 맞닿아 있습니다. 이러한 문제의식을 바탕으로 원작의 세계관을 상징적 오브제를 통해 시각적으로 재해석했습니다."],
   overImg:DW+"1984/over-1.jpg",
@@ -822,7 +822,7 @@ const DETAILS=[
 
 { id:"akai", no:"02", title:"AKAI", type:"AI Film", typeKo:"AI 영상", date:"2026-11-30", dateDot:"2026. 11. 30",
   tools:["After Effects","Midjourney","Higgsfield"],
-  hero:DW+"akai/hero-1.jpg", film:"videos/akai.mp4", poster:"images/akai/02.jpg",
+  hero:DW+"akai/hero-1.jpg", film:"videos/akai.mp4", poster:"akai/02.jpg",
   overview:["구미호 설화와 학교 괴담을 바탕으로, 현대 사회의 AI 의존 문제를 재해석한 시네마틱 영상입니다.",
             "붉은 책을 통해 문제를 해결하던 주인공이 점차 스스로 생각하고 선택하는 능력을 잃어가는 과정을 그립니다. 이를 통해 AI가 제공하는 편리함이 어떻게 의존으로 이어지는지를 보여줍니다."],
   overImg:DW+"akai/over-library.webp",
