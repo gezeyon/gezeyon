@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIM JIYEON (GEZEYON) — Portfolio</title>
+<meta name="claude:search" content="Personal portfolio site of a 3D motion graphic designer, showing six projects such as title sequences, AI films and interactive media. The home screen is a pile of red word blocks that drop in and can be dragged around; the work blocks open each project, whose stills page horizontally on a white paper-textured layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 한국어(한글)만 KoPubWorld 돋움, 나머지(영어·숫자)는 IBM Plex Sans KR */
+@font-face{font-family:"KJ Hangul";src:local("KoPubWorld Dotum Medium"),local("KoPubWorldDotum-Medium"),url("fonts/KoPubWorldDotum-Medium.ttf") format("truetype");
+  font-weight:100 900;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+3000-303F}
+</style>
+<style>
+/* ===== 여기만 고치면 돼요 =====
+   - 아래 HTML의 이름/직함/위치/링크 텍스트
+   - <script> 안의 WORKS 목록 (작품 제목·역할·설명·크레딧·사진)
+================================ */
+:root{
+  --ink:#111;
+  --muted:#c2c2c2;
+  --fs:12px;
+  --pad:6px;
+  --red:#ec4b35;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* 포트폴리오 표지와 같은 옅은 종이 질감 */
+html,body{background:#fff url("images/site/paper.jpg") center/cover fixed;color:var(--ink)}
+body{
+  font-family:"KJ Hangul","IBM Plex Sans KR","Helvetica Neue",Arial,sans-serif;
+  font-size:var(--fs);font-weight:500;line-height:1.1;
+  text-transform:uppercase;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.45}
+
+/* ---------- 상단 고정 헤더 (4열) ---------- */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:30;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:var(--pad);pointer-events:none;
+}
+header>div{pointer-events:auto}
+header>div:last-child{grid-column:-2;text-align:right}
+header .nav a{color:var(--muted)}
+header .nav a.active,header .nav a:hover{color:var(--ink);opacity:1}
+/* 메인이 아닌 화면에서만 상단 글자를 약간 회색으로 (마우스를 올리면 검정) */
+body:not([data-page="home"]) header{color:#8a8a8a}
+body:not([data-page="home"]) header .nav a.active{color:#8a8a8a}
+body:not([data-page="home"]) header a:hover{color:var(--ink);opacity:1}
+
+/* ---------- 하단 이름 ---------- */
+.bigname{
+  position:fixed;left:0;right:0;bottom:var(--pad);z-index:10;
+  display:flex;justify-content:center;gap:12vw;pointer-events:none;
+}
+.bigname a{pointer-events:auto;transition:opacity .3s}
+/* ---------- 처음 화면 ---------- */
+#intro{position:fixed;inset:0;z-index:3000;background:#fff url("images/site/paper.jpg") center/cover;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .25s ease, visibility .25s}
+#intro .logo{transition:transform .6s cubic-bezier(.2,.7,.2,1)}           /* 마우스 따라 살짝 움직임 */
+#intro canvas{display:block;width:min(46vw,620px);height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+#intro:hover canvas{transform:scale(1.02)}
+#intro .hint{position:absolute;left:0;right:0;bottom:6vh;text-align:center;font-size:11px;letter-spacing:.08em;opacity:.45;
+  animation:introBlink 2.4s ease-in-out infinite}
+@keyframes introBlink{50%{opacity:.15}}
+#intro.out{opacity:0;visibility:hidden}
+.ph{position:relative}
+.ph .pxr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .2s}
+#intro.out canvas{transform:scale(1.06);transition-duration:.25s}
+.bigname a:hover{opacity:.4}
+
+/* ---------- HOME: 세로 스크롤 → 가로 이동 ---------- */
+#home{position:fixed;inset:0;overflow:hidden}
+#pile{position:absolute;inset:0}
+#pile .bi{position:absolute;left:0;top:0;display:flex;will-change:transform;visibility:hidden;align-items:center;justify-content:center;background:var(--red);color:#111;
+  font-size:clamp(26px,3.2vw,60px);font-weight:400;line-height:1;letter-spacing:0;text-transform:none;
+  padding:.2em .36em .22em;margin:0 -.03em;white-space:nowrap;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#pile .bi.c{border-radius:50%;width:1.75em;height:1.75em;padding:0;font-size:clamp(20px,2.5vw,46px)}
+#pile a.bi:hover{background:#111;color:var(--red);opacity:1}
+#pile .bi.drag{cursor:grabbing}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.track{position:absolute;top:44vh;left:0;display:flex;align-items:flex-start;will-change:transform}
+.item{width:16.666vw;padding-left:var(--pad);flex:none}
+.ph{display:block;background:#e9e9e9;overflow:hidden}
+.item .ph{width:7.3vw;min-width:64px}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.item a{display:block;width:max-content;will-change:transform}
+.item a:hover{opacity:1}
+.item a:hover img{transform:scale(1.04)}
+/* 홈 썸네일: 처음엔 흐릿하게, 마우스를 올리면 또렷하게 (터치 기기는 항상 또렷) */
+@media (hover:hover){
+  .item .ph img{filter:blur(5px);transform:scale(1.12);transition:filter .45s ease, transform .6s cubic-bezier(.2,.7,.2,1)}
+  .item a:hover .ph img{filter:none;transform:scale(1.04)}
+}
+.item .no{display:block;margin-top:4px}
+.viewall{width:16.666vw;padding-left:var(--pad);flex:none}
+
+/* ---------- 오버레이 공통 ---------- */
+.page{position:fixed;inset:0;z-index:20;background:#fff url("images/site/paper.jpg") center/cover;display:none}
+.page.open{display:block}
+
+/* ---------- 마우스 따라다니는 라벨 (제목 + 작업 종류) ---------- */
+#tip{
+  position:fixed;left:0;top:0;z-index:50;pointer-events:none;
+  font-family:"KJ Hangul","IBM Plex Sans KR","Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.02em;
+  opacity:0;transition:opacity .15s;
+}
+#tip.on{opacity:1}
+/* ---------- 애니메이션: 화면이 열릴 때 아래에서 차례로 떠오름 / 사진은 위에서 아래로 열림 ---------- */
+/* 떨어지는 모션: 위에서 툭 떨어져 바닥에 닿고 살짝 튀었다 멈춤 (메인 블록과 같은 느낌) */
+@keyframes rise{
+  0%{opacity:0;transform:translateY(-70px) rotate(var(--r,0deg));animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  12%{opacity:1}
+  55%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  72%{transform:translateY(-9px) rotate(calc(var(--r,0deg) * -.3));animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  86%{transform:translateY(0) rotate(0);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  93%{transform:translateY(-2px)}
+  100%{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.in{animation:rise 1s linear var(--d,0ms) both}
+.in.clip,.in.fade{animation:rise 1.1s linear var(--d,0ms) both}
+.rv{opacity:0;transform:translateY(-50px);transition:opacity .5s ease,transform .9s cubic-bezier(.34,1.56,.64,1)}
+.rv.seen{opacity:1;transform:none}
+.page.open{animation:fadeIn .5s ease both}
+@media (prefers-reduced-motion:reduce){ .in,.in.clip,.in.fade,.page.open{animation:none} .rv{opacity:1;transform:none} }
+/* ABOUT: 왼쪽 소개 · 오른쪽 정보 표 (두 칸, 같은 선에 맞춤) */
+#about.open{display:flex;align-items:center}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--pad)*4);width:100%;padding:0 calc(var(--pad)*4);text-transform:none}
+.ab-intro p{font-size:14px;line-height:1.75;max-width:40ch;word-break:keep-all;color:#333}
+.ab-intro p+p{margin-top:1.1em}
+.ab-intro .ab-lead{font-size:clamp(20px,1.8vw,28px);line-height:1.35;color:var(--ink);font-weight:500}
+.ab-intro .ab-en{color:var(--muted);font-size:12px}
+.ab-info{display:grid;grid-template-columns:110px 1fr;column-gap:20px;font-size:13px;line-height:1.7;margin:0;align-self:start}
+.ab-info dt{grid-column:1;color:var(--muted);border-top:1px solid #ccc;padding-top:8px;margin-top:22px}
+.ab-info dd{grid-column:2;margin:0}
+.ab-info dt+dd{border-top:1px solid #ccc;padding-top:8px;margin-top:22px}
+.ab-info dt:first-child,.ab-info dt:first-child+dd{margin-top:0}
+.ab-info a{display:inline-flex;gap:10px;align-items:baseline}
+.ab-info a:hover{text-decoration:underline;text-underline-offset:3px;opacity:1}
+.ab-info a span{color:var(--muted);font-size:11px}
+.ab-info a em{font-style:normal;color:var(--muted);font-size:11px}
+@media (max-width:720px){ #about.open{display:block;padding-top:90px} .ab{grid-template-columns:1fr;gap:48px;padding:0 var(--pad) 80px} .ab-info{grid-template-columns:90px 1fr} }
+/* WORKS 대표 사진 3장 */
+#works.open{display:flex;align-items:center}   /* 열렸을 때만 (안 그러면 메인을 덮음) */
+#worksList{width:100%}
+.wcards{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--pad)*4);padding:0 calc(var(--pad)*4)}
+.wcard{display:block}
+.wcard .wimg{display:block;aspect-ratio:16/10;overflow:hidden;background:#ddd}
+.wcard img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);opacity:.85;transition:filter .4s,opacity .4s,transform .6s}
+.wcard:hover img{filter:none;opacity:1;transform:scale(1.03)}
+.wcard .wmeta{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;margin-top:10px}
+.wcard .no{color:var(--muted)}
+.wcard b{font-weight:500}
+.wcard .ty{color:var(--muted)}
+.wcard:hover{opacity:1}
+@media (max-width:720px){ #works.open{display:block} .wcards{grid-template-columns:1fr;gap:36px;padding:0 var(--pad)} }
+#tip span{display:table;padding:3px 7px 4px}
+#tip .t{background:var(--red);color:#111}
+#tip .c{background:#111;color:var(--red);margin:3px 0 0 4px}
+@media (hover:none){#tip{display:none}}
+
+/* ---------- 작업 전체 (WORKS) ---------- */
+#works{overflow-y:auto;padding:58px 0 20vh}
+.row{margin-bottom:34px}
+.row .head{display:grid;grid-template-columns:repeat(4,1fr);padding:0 var(--pad);margin-bottom:10px}
+.row .head .no{text-align:right;padding-right:var(--pad)}
+.row .head .role{text-transform:none}
+.row .head .cnt{text-align:right}
+.row .thumbs{display:grid;grid-template-columns:repeat(12,1fr);row-gap:var(--pad);align-items:start}
+.row .thumbs a{padding-left:var(--pad);display:block}
+.row .thumbs .ph{width:7.3vw;opacity:.3;transition:opacity .35s}
+.row:hover .thumbs .ph{opacity:1}
+.row .thumbs a:hover{opacity:1}
+
+/* ---------- 작품 상세 ---------- */
+#work .info{
+  position:absolute;top:calc(var(--pad) + 2.3em);left:0;right:0;
+  display:grid;grid-template-columns:repeat(4,1fr);padding:var(--pad);margin-top:var(--pad);
+}
+#work #wTitle{font-size:clamp(18px,1.6vw,26px);line-height:1.1;font-weight:500;letter-spacing:-.01em;margin:4px 0 0;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+#work .info .credits{margin:16px 0 0}
+#work .bottom .desc{margin:0 0 20px}
+#work .desc{color:var(--muted);text-transform:none;font-size:10px;line-height:1.25;margin-top:16px;max-width:none;padding-right:var(--pad)}
+/* 사진 가로 트랙: 아래로 스크롤하면 옆으로 흘러감 */
+#work .stage{position:absolute;inset:0;overflow:hidden;cursor:e-resize;user-select:none}
+#work .wtrack{
+  position:absolute;left:50%;top:0;height:100%;display:flex;align-items:center;
+  will-change:transform;
+}
+#work .wtrack .ph{flex:none}
+#work .wtrack .vid{
+  align-self:center;display:flex;align-items:center;justify-content:center;
+  background:#111 center/cover no-repeat;color:#fff;cursor:pointer;position:relative;
+}
+#work .wtrack .vid::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25);transition:background .3s}
+#work .wtrack .vid span{position:relative;padding:4px 9px 5px;border:1px solid #fff;transition:background .3s,color .3s}
+#work .wtrack .vid:hover{opacity:1}
+#work .wtrack .vid.playing{background:#000;cursor:default}
+#work .wtrack .vid.playing::before{display:none}
+#work .wtrack .vid iframe,#work .wtrack .vid video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#work .wtrack .vid .fs{position:absolute;right:8px;top:8px;z-index:2;font:inherit;font-size:11px;
+  padding:4px 8px 5px;border:1px solid #fff;background:rgba(0,0,0,.4);color:#fff;cursor:pointer;opacity:0;transition:opacity .3s,background .3s,color .3s}
+#work .wtrack .vid.playing .fs{opacity:.85}
+#work .wtrack .vid.playing:hover .fs{opacity:1}
+#work .stage{cursor:default}
+#work img{-webkit-user-drag:none;user-select:none}
+#work .vdetail{flex:none;display:flex;align-items:center;font-size:12px;letter-spacing:.04em;white-space:nowrap}
+#work .vdetail:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+#dshade{display:none}
+#work .wtrack.split .vdetail{opacity:0;pointer-events:none}
+#work .vdetail{transition:opacity .3s}
+#detail{position:fixed;top:0;right:0;bottom:0;width:50vw;z-index:61;background:#fff url("images/site/paper.jpg") center/cover;
+  box-shadow:-1px 0 0 rgba(0,0,0,.08);transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+#detail.on{transform:none}
+#detail .dx{position:sticky;top:0;float:right;margin:var(--pad);z-index:2;font:inherit;font-size:11px;padding:4px 8px 5px;
+  background:#fff;border:1px solid var(--ink);color:var(--ink);cursor:pointer}
+#detail .dx:hover{background:var(--ink);color:#fff}
+#detail .din{padding:48px 24px 80px}
+#detail .dno{color:var(--muted)}
+#detail h2{font-size:clamp(18px,1.6vw,26px);font-weight:500;line-height:1.1;margin:4px 0 14px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+#detail .dd{text-transform:none;font-size:13px;line-height:1.5;color:#555;max-width:52ch;margin-bottom:28px}
+#detail .dimgs{display:flex;flex-direction:column;gap:12px}
+#detail .dvid{display:block;width:100%;aspect-ratio:16/9;background:#000;margin-bottom:12px}
+#detail .dimgs img{display:block;width:100%;height:auto;background:#e9e9e9}
+@media (max-width:720px){ #detail{width:100vw} }
+/* PDF식 상세 (검은 바탕) */
+#detail{container-type:inline-size;text-transform:none}
+#detail:has(.din.pdf){background:#000;color:#fff}
+#detail .din.pdf{padding:0 0 120px}
+#detail .din.pdf .dtopw{position:relative}
+#detail .din.pdf .dtop{display:block;width:100%;height:auto}
+/* 위 사진 아래쪽이 검정으로 자연스럽게 사라지는 그라데이션 */
+#detail .din.pdf .dtopw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;
+  background:linear-gradient(to bottom,rgba(0,0,0,0),#000);pointer-events:none}
+#detail .zoom .dg img{cursor:zoom-in;transition:opacity .2s}
+#detail .zoom .dg img:hover{opacity:.75}
+#lb{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:88vw;max-height:84vh;object-fit:contain;display:block}
+#lb button{position:absolute;font:inherit;font-size:11px;color:#fff;background:none;border:1px solid #fff;padding:4px 9px 5px;cursor:pointer}
+#lb button:hover{background:#fff;color:#000}
+#lb .lx{right:14px;top:12px}
+#lb .lp,#lb .ln{top:50%;transform:translateY(-50%);font-size:16px;border:0;padding:10px 14px}
+#lb .lp{left:12px} #lb .ln{right:12px}
+#lb .lc{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#aaa;font-size:11px}
+/* 상세 칸이 열리면 왼쪽 아래 설명은 숨김 (Overview와 중복) */
+#wDesc{transition:opacity .3s}
+#wDesc{padding-right:0!important;max-width:none;word-break:keep-all}
+
+body:has(#detail.on) #wDesc{opacity:0;pointer-events:none}
+/* 글자 마감: 단어 중간에서 안 끊기고, 줄 길이가 고르게 */
+#detail .din.pdf p,#detail .din.pdf dd{word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+#detail .din.pdf section{padding:16cqw 0 0;text-align:center}
+#detail .din.pdf h3{font-size:max(11px,2.2cqw);font-weight:400;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;margin-bottom:7cqw}
+#detail .din.pdf .dp{font-size:max(10px,1.9cqw);line-height:1.85;max-width:66cqw;margin:0 auto 4cqw}
+#detail .dcards{display:grid;grid-template-columns:repeat(4,1fr);gap:0 1.2cqw;padding:0 3cqw}
+#detail .dcard .dim{position:relative;aspect-ratio:243/137;overflow:hidden}
+#detail .dcard .dim img{width:100%;height:100%;object-fit:cover;filter:brightness(.45);display:block}
+#detail .dcard .dim b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:max(10px,2cqw);font-weight:500;line-height:1.1}
+#detail .dcard .dim b span{font-size:.7em;font-weight:400;color:#ccc;margin-top:3px}
+#detail .dcard p{font-size:max(9px,1.4cqw);line-height:1.5;color:#ddd;padding:1.2cqw .8cqw 0}
+#detail .dcard p em{font-style:normal;text-decoration:underline;text-underline-offset:2px}
+#detail .dnote{font-size:max(10px,1.7cqw);line-height:1.85;color:#ddd;max-width:70cqw;margin:9cqw auto 0}
+#detail .dsingle img{width:56cqw;margin:0 auto 4cqw;display:block}
+#detail .dsingle p{font-size:max(10px,1.6cqw);line-height:1.8;color:#ddd;max-width:70cqw;margin:0 auto}
+#detail .dg{display:grid;grid-template-columns:repeat(var(--c,2),1fr);gap:1cqw;margin:0 auto;width:100%}
+#detail .dg figure{position:relative;margin:0;overflow:hidden;background:#111}
+#detail .dg img{display:block;width:100%;height:100%;object-fit:cover}
+#detail .dg figcaption{position:absolute;left:1cqw;top:.8cqw;font-size:max(9px,1.3cqw);text-shadow:0 0 6px rgba(0,0,0,.6)}
+#detail .dcred{display:flex;flex-direction:column;align-items:center}
+#detail .dcred img{display:block;margin-bottom:10cqw;max-width:90cqw}
+#detail .dcred dl{font-size:max(10px,1.6cqw);line-height:1.6}
+#detail .dcred dt{color:#777;margin-top:4cqw}
+#detail .dcred dt:first-child{margin-top:0}
+#detail .dcred dd{margin:0}
+#detail:has(.din.pdf) .dx{background:#000;color:#fff;border-color:#fff;
+  position:fixed;top:var(--pad);right:calc(var(--pad) + 10px);float:none;margin:0;z-index:5}  /* 버튼이 사진을 밀어내지 않게 → 맨 위 검은 띠 없앰 */
+#detail:has(.din.pdf) .dx:hover{background:#fff;color:#000}
+#work .ph.hasvid{cursor:pointer}
+#work .ph.hasvid::after{content:"▶ PLAY FILM";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  color:#fff;border:1px solid #fff;padding:4px 9px 5px;font-size:11px;letter-spacing:.04em;opacity:0;transition:opacity .3s;pointer-events:none}
+#work .ph.hasvid:hover::after{opacity:1}
+#vfull{position:fixed;inset:0;z-index:1000;background:#000;display:none;align-items:center;justify-content:center}
+#vfull.on{display:flex}
+#vfull video,#vfull iframe{width:100%;height:100%;border:0;object-fit:contain;background:#000}
+#vfull .x{position:absolute;right:14px;top:12px;z-index:2;font:inherit;font-size:11px;padding:4px 8px 5px;
+  border:1px solid #fff;background:rgba(0,0,0,.4);color:#fff;cursor:pointer}
+#vfull .x:hover{background:#fff;color:#111}
+#work .wtrack .vid .fs:hover{background:#fff;color:#111}
+#work .wtrack .vid:hover::before{background:rgba(0,0,0,.45)}
+#work .wtrack .vid:hover span{background:#fff;color:#111}
+#work .info{z-index:2;pointer-events:none}
+#work .info *{pointer-events:auto}
+#work .bottom{position:absolute;left:var(--pad);bottom:var(--pad);right:var(--pad)}
+#work .credits{color:var(--muted);text-transform:none;font-size:10px;line-height:1.25;margin-bottom:20px}
+#work .credits b{display:block;font-weight:500;text-transform:uppercase;margin-bottom:12px}
+#work .pnav{display:flex;flex-wrap:wrap;gap:0 9px}
+#work .pnav a{color:var(--muted)}
+#work .pnav a.cur,#work .pnav a:hover{color:var(--ink);opacity:1}
+#work .pnav a:hover{text-decoration:underline;text-underline-offset:4px}
+#work .bottom{z-index:2}
+#peek{
+  position:absolute;bottom:calc(100% - 26px);left:0;z-index:3;
+  width:9vw;min-width:90px;pointer-events:none;
+  opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;
+}
+#peek.on{opacity:1;transform:none}
+#peek .ph{width:100%}
+
+/* ---------- ABOUT ---------- */
+#about{overflow-y:auto;padding:80px 0}
+.about{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--pad)}
+.about p{text-transform:none;font-size:14px;line-height:1.35;max-width:46ch}
+.about .label{color:var(--muted)}
+.about ul{list-style:none;line-height:1.35}
+
+@media (max-width:720px){
+  header{grid-template-columns:1fr 1fr;row-gap:10px}
+  .item{width:42vw}.item .ph{width:28vw}
+  .viewall{width:42vw}
+  #works{padding-top:80px}
+  .row .head{grid-template-columns:auto 1fr auto;gap:10px}
+  .row .head .role{display:none}
+  .row .thumbs{grid-template-columns:repeat(4,1fr)}
+  .row .thumbs .ph{width:calc(25vw - 2*var(--pad))}
+  #work .info{top:70px;grid-template-columns:1fr 1fr}
+  #work .wtrack{left:var(--pad)}
+  #work .bottom{right:var(--pad)}
+  .about{grid-template-columns:1fr;row-gap:30px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <a href="#" data-go="home">KIM JIYEON</a><br>
+    <span class="nav"><a href="#works" data-go="works">WORKS</a>, <a href="#about" data-go="about">ABOUT</a></span>
+  </div>
+  <div></div>
+  <div></div>
+  <div>
+    <a href="https://www.instagram.com/zuqacc/" target="_blank" rel="noopener">INSTAGRAM</a><br>
+    <a href="mailto:gezeyon@naver.com">CONTACT</a>
+  </div>
+</header>
+
+<main id="home"><div id="pile"></div></main>
+
+<div class="bigname" id="bigname"><a href="files/portfolio.pdf" target="_blank" rel="noopener" title="Portfolio PDF">PORTFOLIO</a></div>
+
+<!-- VIEW DETAIL: 오른쪽 절반 상세 칸 -->
+<div id="dshade"></div>
+<div id="lb" aria-hidden="true"><img alt=""><button class="lx" type="button">✕ CLOSE</button>
+  <button class="lp" type="button" aria-label="이전">←</button><button class="ln" type="button" aria-label="다음">→</button><span class="lc"></span></div>
+<aside id="detail" aria-hidden="true"><button class="dx" type="button">✕ CLOSE</button><div class="din" id="din"></div></aside>
+<div id="tip"><span class="t"></span><span class="c"></span></div>
+
+<!-- 작업 전체 -->
+<section class="page" id="works"><div id="worksList"></div></section>
+
+<!-- 작품 상세 -->
+<section class="page" id="work">
+  <div class="info">
+    <div>
+      <div id="wNo">01</div>
+      <div id="wTitle">TITLE</div>
+    </div>
+  </div>
+  <div class="stage" id="stage"><div class="wtrack" id="wtrack"></div></div>
+  <div class="bottom">
+    <p class="desc" id="wDesc"></p>
+    <nav class="pnav" id="pnav"></nav>
+    <div id="peek"></div>
+  </div>
+</section>
+
+<section class="page" id="about">
+  <div class="ab">
+    <div class="ab-intro">
+      <p class="ab-lead">3D 모션 그래픽 디자이너 김지연입니다.</p>
+      <p>장면을 구성하고 그 안에 이야기를 담는 작업을 좋아합니다. 익숙한 소재도 새로운 시선으로 바라보고, 저만의 방식으로 표현하고자 합니다.</p>
+      <p class="ab-en">I love building scenes and putting stories inside them. I try to look at familiar things from a new angle and express them in my own way.</p>
+    </div>
+    <dl class="ab-info">
+      <dt>Works</dt>
+      <dd><a href="#work-01" data-go="work" data-i="0"><span>01</span>1984<em>3D Title Sequence, 2026</em></a></dd>
+      <dd><a href="#work-02" data-go="work" data-i="1"><span>02</span>AKAI<em>AI Film, 2026</em></a></dd>
+      <dd><a href="#work-03" data-go="work" data-i="2"><span>03</span>INSERT COIN<em>3D Motion, 2025</em></a></dd>
+      <dt>Exhibition</dt>
+      <dd>2026 Graduation Exhibition</dd>
+      <dt>Tools</dt>
+      <dd>Cinema 4D, Adobe After Effects, Higgsfield AI</dd>
+      <dt>Contact</dt>
+      <dd><a href="mailto:gezeyon@naver.com">gezeyon@naver.com</a></dd>
+      <dd><a href="https://www.instagram.com/zuqacc/" target="_blank" rel="noopener">Instagram @zuqacc</a></dd>
+      <dd><a href="files/portfolio.pdf" target="_blank" rel="noopener">Portfolio PDF ↗</a></dd>
+    </dl>
+  </div>
+</section>
+
+<script>
+/* ===== 작품 목록 =====
+   title  : 작품 제목
+   role   : 맡은 역할
+   type   : 작업 종류 (썸네일에 마우스 올리면 제목 아래에 표시, 예: UI/UX)
+   desc   : 짧은 설명 (줄바꿈은 \n)
+   credits: 크레딧 줄 목록
+   images : 사진 목록 — { src:"images/01-1.jpg", ratio:1.5 }  (ratio = 가로/세로)
+            src를 비워두면 회색 박스로 보여요. 첫 번째 사진이 메인 썸네일이 돼요.
+   video  : (선택) 영상 링크. 사진 맨 뒤에 "▶ PLAY FILM" 칸이 생기고, 누르면 그 자리에서 재생돼요.
+            누르기 전엔 영상을 불러오지 않아 가벼워요. 유튜브·비메오·mp4 가능 (그 외 링크는 새 탭으로 열림)
+            예) video:"https://youtu.be/xxxxxxxxxxx"
+   poster : (선택) 그 칸 배경 사진 경로. 비워두면 검정 바탕
+*/
+const sample = (r)=>[{ratio:r},{ratio:1.5},{ratio:.8},{ratio:1.33},{ratio:.75}];
+const WORKS = Array.from({length:6},(_,i)=>({
+  title:`PROJECT ${String(i+1).padStart(2,"0")}`,
+  role:"Art Director",
+  type:["UI/UX","BRANDING","WEB","APP","GRAPHIC"][i],
+  desc:"작품에 대한 짧은 설명을\n한두 줄로 적어주세요.",
+  credits:["Art Direction: Kim Jiyeon","Photography: Name","Styling: Name","Makeup & Hair: Name","Retouch: @handle"],
+  images:sample([1.55,.8,1.36,.75,1.33][i]),
+  video:"",
+  poster:"",
+}));
+
+/* 01 — 1984 (포폴 정리.pdf에서 작업 이미지만 추출) */
+WORKS[0] = {
+  title:"1984",
+  role:"Concept & Art Direction",
+  type:"3D TITLE SEQUENCE",
+  desc:"조지 오웰의 소설 《1984》를 바탕으로,\n감시와 정보 통제가 일상이 된 사회를 표현한\n3D 타이틀 시퀀스.",
+  credits:[
+    "Concept & Art Direction: Kim Jiyeon (Gezeyon)",
+    "Tools: Cinema 4D, Octane Render, After Effects, Midjourney, Higgsfield",
+    "Based on the Novel: 1984 by George Orwell",
+    "Music: Nicholas Britell – Succession",
+    "2026 Graduation Exhibition",
+  ],
+  // 01–12 3D 스틸 · 13–15 포스터 · 16–18 신문 · 19–20 전시 (ratio = 가로/세로)
+  images:[1.778,1.778,1.778,1.778,1.778,1.778,1.793,1.778,1.778,1.778,1.778,1.778,
+          1.481,1.481,1.333,.793,.793,.667,1.333,1.333]
+    .map((r,k)=>({src:`images/1984/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
+  video:"videos/1984.mp4",
+  poster:"images/1984/02.jpg",          // 영상 칸 표지 (대표 이미지와 겹치지 않게 2번 사진)
+};
+
+/* 02 — AKAI (202220264_김지연_2.pdf) */
+WORKS[1] = {
+  title:"AKAI",
+  role:"Concept & Art Direction",
+  type:"AI FILM",
+  desc:"구미호 설화와 학교 괴담을 바탕으로,\n현대 사회의 AI 의존 문제를 재해석한\n시네마틱 영상.",
+  credits:[
+    "Concept & Art Direction: Kim Jiyeon (Gezeyon)",
+    "AI Video Generation: Higgsfield AI",
+    "Tools: Higgsfield AI, After Effects",
+    "2026 Graduation Exhibition",
+  ],
+  // 01–12 영상 스틸 · 13–14 도서관 · 15–16 캐릭터 시트 · 17 엔딩
+  images:[1.793,1.793,1.791,1.791,1.793,1.791,1.791,1.793,1.791,1.791,1.779,1.791,.893,1.791,1.501,1.5,1.779]
+    .map((r,k)=>({src:`images/akai/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
+  video:"videos/akai.mp4",
+  poster:"images/akai/02.jpg",          // 영상 칸 표지 (대표 이미지와 겹치지 않게 2번 사진)
+};
+
+/* 03 — INSERT COIN (202220264_김지연_2.pdf) */
+WORKS[2] = {
+  title:"INSERT COIN",
+  role:"Concept & Art Direction",
+  type:"3D MOTION",
+  desc:"동전을 넣어야만 잠깐 흔들리는\n코인 라이드가 네온빛 레이싱 트랙을\n질주하는 3D 애니메이션.",
+  credits:[
+    "Concept & Art Direction: Kim Jiyeon (Gezeyon)",
+    "Tools: Cinema 4D, After Effects",
+    "2026 Graduation Exhibition",
+  ],
+  images:[2.326,2.335,1.931,1.931,1.931,1.779]
+    .map((r,k)=>({src:`images/insert-coin/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
+  video:"videos/insert-coin.mp4",
+  poster:"images/insert-coin/01.jpg",
+};
+
+/* 04 — EDITED SELF (01 = 대표 이미지 · 03–07은 상세 페이지 이미지에서 잘라낸 컷) */
+WORKS[3] = {
+  title:"EDITED SELF",
+  role:"Concept & Art Direction",
+  type:"INTERACTIVE MEDIA",
+  desc:"타인의 시선으로 편집된 자아,\n그 끝에 남은 나는 누구인가.",
+  credits:[
+    "Concept & Art Direction: Kim Jiyeon (Gezeyon)",
+    "01 Input: 사용자 컨트롤러 조작",
+    "02 Process: 타인의 시선 의식 수치 증가·감소",
+    "03 Output: 4개의 디스플레이에서 서로 다른 시각 반응 출력",
+  ],
+  // 01 대표 · 02 설치 전경 · 03 화면 · 04 구성 · 05 렌더 · 06 워크플로우 · 07 출력
+  images:[1.779,.75,1.782,1.091,2.135,2.719,1.611]
+    .map((r,k)=>({src:`images/edited-self/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
+  video:"",
+  poster:"images/edited-self/01.jpg",
+};
+
+/* 05 — SAEMINIUM (01 = 대표 이미지) */
+WORKS[4] = {
+  title:"SAEMINIUM",
+  role:"Concept & Art Direction",
+  type:"AI VISUAL",
+  desc:"작품에 대한 짧은 설명을\n한두 줄로 적어주세요.",
+  credits:[
+    "Concept & Art Direction: Kim Jiyeon (Gezeyon)",
+  ],
+  images:[.753,1,.753,.753,.753,.753,.827]
+    .map((r,k)=>({src:`images/saeminium/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
+  video:"",
+  poster:"images/saeminium/01.jpg",
+};
+
+/* 06 — LEGO (01 = 대표 이미지) */
+WORKS[5] = {
+  title:"LEGO",
+  role:"Concept & Art Direction",
+  type:"3D MOTION",
+  desc:"작품에 대한 짧은 설명을\n한두 줄로 적어주세요.",
+  credits:[
+    "Concept & Art Direction: Kim Jiyeon (Gezeyon)",
+  ],
+  images:[1.779,1.779,1.779,1.773]
+    .map((r,k)=>({src:`images/lego/${String(k+1).padStart(2,"0")}.jpg`, ratio:r})),
+  video:"",
+  poster:"images/lego/01.jpg",
+};
+
+WORKS.length=3;            // 04 EDITED SELF · 05 SAEMINIUM · 06 LEGO 숨김 (데이터는 위에 남겨둠)
+
+const tones=["#d9d6d0","#c9ccce","#e2ddd3","#bfc3c0","#d4cfc8","#cdd2d6","#e0d9d0","#c4c0bb"];
+const pad=n=>String(n).padStart(2,"0");
+const media=(img,k)=> img.src
+  ? `<img src="${img.src}" alt="" loading="lazy">`
+  : `<span style="display:block;width:100%;height:100%;background:${tones[k%tones.length]}"></span>`;
+
+/* ---------- 작업 전체 목록 ---------- */
+/* WORKS: 작품당 대표 사진 한 장씩, 가로로 나란히 (정신없지 않게) */
+document.getElementById("worksList").innerHTML = `<div class="wcards">${WORKS.map((w,i)=>`
+  <a class="wcard" href="#work-${pad(i+1)}" data-go="work" data-i="${i}">
+    <span class="wimg"><img src="${w.images[0].src}" alt="${w.title}" loading="lazy"></span>
+    <span class="wmeta"><span class="no">${pad(i+1)}</span><b>${w.title}</b><span class="ty">${w.type||""}</span></span>
+  </a>`).join("")}</div>`;
+
+/* ---------- 홈: 빨간 블록 (바닥이 있는 물리) ----------
+   - 블록이 위에서 한 줄씩 떨어져 화면 바닥에 쌓여요 (아래 줄부터)
+   - 잡고 끌면 따라오고, 다른 블록을 밀어내요. 놓으면 던진 방향으로 날아가 다시 떨어져요
+   - 작품 블록(1984 · AKAI · INSERT COIN · 01 02 03)은 누르면 그 작품으로 */
+const PILE=[
+  [["Jiyeon"],["Kim"]],
+  [["3D"],["Motion"],["Graphic"]],
+  [["Designer"],["Portfolio"]],
+  [["1984",0],["AKAI",1]],
+  [["INSERT COIN",2]],
+  [["01",0,1],["02",1,1],["03",2,1]],
+];
+const pile=document.getElementById("pile");
+pile.innerHTML=PILE.map((r,ri)=>r.map(([t,i,c])=>{
+  const tag=i===undefined?"span":"a", attr=i===undefined?"":` href="#work-${pad(i+1)}" data-go="work" data-i="${i}" draggable="false"`;
+  return `<${tag} class="bi${c?" c":""}" data-row="${ri}"${attr}>${t}</${tag}>`;}).join("")).join("");
+const BODIES=[...pile.querySelectorAll(".bi")].map(el=>({el,row:+el.dataset.row,x:0,y:-999,vx:0,vy:0,w:0,h:0,
+  tilt:+(Math.random()*4-2).toFixed(1),on:false,drag:false}));
+/* 바닥 높이: 쌓인 블록이 화면 세로 가운데쯤 오도록 (숫자를 키우면 바닥이 더 아래로) */
+let PH=0;
+const G=.55, FLOOR=()=>Math.min(innerHeight-8, Math.round(innerHeight*.5 + PH*.5)), ITER=8;
+let dropTimers=[];
+function measure(){ BODIES.forEach(b=>{ b.w=b.el.offsetWidth; b.h=b.el.offsetHeight; });
+  PH=PILE.reduce((a,_,ri)=>a+Math.max(...BODIES.filter(b=>b.row===ri).map(b=>b.h)),0); }
+function drop(){                                   // 줄마다 화면 위에서 차례로 떨어뜨리기
+  dropTimers.forEach(clearTimeout); dropTimers=[];
+  measure();
+  const rows=PILE.length;
+  for(let ri=rows-1; ri>=0; ri--){
+    const rb=BODIES.filter(b=>b.row===ri), rw=rb.reduce((a,b)=>a+b.w,0);
+    let x=(innerWidth-rw)/2;
+    rb.forEach(b=>{ b.x=x+(Math.random()*16-8); x+=b.w; b.y=-b.h-30-Math.random()*40; b.vx=0; b.vy=0; b.on=false; b.el.style.visibility="hidden"; });
+    dropTimers.push(setTimeout(()=>rb.forEach(b=>{ b.on=true; b.el.style.visibility="visible"; }), (rows-1-ri)*300));
+  }
+}
+function step(){
+  const fl=FLOOR(), W=innerWidth, act=BODIES.filter(b=>b.on);
+  act.forEach(b=>{ if(b.drag) return; b.vy+=G; b.vx*=.995; b.x+=b.vx; b.y+=b.vy; });
+  for(let k=0;k<ITER;k++){
+    for(let i=0;i<act.length;i++){
+      const a=act[i];
+      for(let j=i+1;j<act.length;j++){
+        const b=act[j];
+        const ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x); if(ox<=0) continue;
+        const oy=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y); if(oy<=0) continue;
+        const ma=a.drag?0:1, mb=b.drag?0:1, sum=ma+mb; if(!sum) continue;
+        if(oy<ox){                                  // 위아래로 겹침 → 위에 올라탐
+          const top=a.y<b.y?a:b, bot=top===a?b:a, mt=top.drag?0:1, mbo=bot.drag?0:1, s2=mt+mbo;
+          top.y-=oy*mt/s2; bot.y+=oy*mbo/s2;
+          if(mt&&top.vy>bot.vy){ top.vy=bot.vy; top.vx=top.vx*.8+bot.vx*.2; }
+          if(mbo&&bot.vy<top.vy&&top.drag) bot.vy=top.vy;
+        }else{                                       // 옆으로 겹침 → 밀어내기
+          const l=a.x<b.x?a:b, r=l===a?b:a, ml=l.drag?0:1, mr=r.drag?0:1, s2=ml+mr;
+          l.x-=ox*ml/s2; r.x+=ox*mr/s2;
+          const v=(l.vx*ml+r.vx*mr)/(s2||1);
+          if(ml&&l.vx>v) l.vx=Math.min(l.vx,r.drag?r.vx:v);
+          if(mr&&r.vx<v) r.vx=Math.max(r.vx,l.drag?l.vx:v);
+        }
+      }
+    }
+    act.forEach(b=>{ if(b.drag) return;              // 바닥과 양옆 벽
+      if(b.y+b.h>fl){ b.y=fl-b.h; if(b.vy>0) b.vy=b.vy>3?-b.vy*.25:0; b.vx*=.86; }
+      if(b.y<0 && b.vy<0 && b.el.style.visibility==='visible' && b.thrown){ b.y=0; b.vy=-b.vy*.3; }
+      if(b.x<0){ b.x=0; b.vx=Math.abs(b.vx)*.4; }
+      if(b.x+b.w>W){ b.x=W-b.w; b.vx=-Math.abs(b.vx)*.4; }
+    });
+  }
+  act.forEach(b=>{ const r=b.tilt+Math.max(-14,Math.min(14,b.vx*1.2));
+    b.el.style.transform=`translate(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px) rotate(${r.toFixed(1)}deg)`; });
+}
+let last=performance.now(), acc=0;
+(function loop(now){
+  acc+=Math.min(100,now-last); last=now;
+  while(acc>=16.67){ step(); acc-=16.67; }
+  requestAnimationFrame(loop);
+})(last);
+addEventListener("resize",()=>{ measure(); });
+
+let drag=null, suppress=false;
+pile.addEventListener("pointerdown",e=>{
+  const el=e.target.closest(".bi"); if(!el) return;
+  const b=BODIES.find(o=>o.el===el); if(!b||!b.on) return;
+  e.preventDefault(); el.setPointerCapture(e.pointerId);
+  b.drag=true; b.vx=b.vy=0; el.classList.add("drag"); el.style.zIndex=2;
+  drag={b,dx:e.clientX-b.x,dy:e.clientY-b.y,sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,lt:performance.now(),moved:false};
+});
+pile.addEventListener("pointermove",e=>{
+  if(!drag) return;
+  const {b}=drag, now=performance.now(), dt=Math.max(1,now-drag.lt);
+  if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>4) drag.moved=true;
+  b.vx=(e.clientX-drag.lx)/dt*16.67; b.vy=(e.clientY-drag.ly)/dt*16.67;
+  drag.lx=e.clientX; drag.ly=e.clientY; drag.lt=now;
+  b.x=Math.max(0,Math.min(innerWidth-b.w,e.clientX-drag.dx));
+  b.y=Math.min(FLOOR()-b.h,e.clientY-drag.dy);
+});
+const endDrag=()=>{
+  if(!drag) return;
+  const {b,moved}=drag; drag=null;
+  b.drag=false; b.el.classList.remove("drag"); b.el.style.zIndex="";
+  b.vx=Math.max(-40,Math.min(40,b.vx)); b.vy=Math.max(-40,Math.min(40,b.vy));
+  b.thrown=true;
+  if(moved) suppress=true;
+};
+pile.addEventListener("pointerup",endDrag);
+pile.addEventListener("pointercancel",endDrag);
+pile.addEventListener("click",e=>{ if(suppress){ e.preventDefault(); e.stopPropagation(); suppress=false; } },true);
+document.fonts && document.fonts.ready.then(measure);
+
+/* ---------- 작품 상세 ---------- */
+const $=id=>document.getElementById(id);
+$("pnav").innerHTML = WORKS.map((_,i)=>`<a href="#work-${pad(i+1)}" data-go="work" data-i="${i}">${pad(i+1)}</a>`).join("");
+/* 썸네일에 마우스를 올리면 제목 + 작업 종류 라벨이 커서를 따라다님 */
+const tip=$("tip");
+document.addEventListener("mousemove",e=>{
+  const a=e.target.closest(".item a[data-i], .thumbs a[data-i], .wcard .wimg");
+  // 작품 상세 페이지의 사진 위에서도 표시 (재생 중인 영상 위에서는 숨김)
+  const ph=!a && e.target.closest("#wtrack .ph");
+  const onPhoto=ph && !ph.classList.contains("playing") && !vfull.classList.contains("on");
+  if(!(a && (a.querySelector(".ph")||a.classList.contains("wimg"))) && !onPhoto){ tip.classList.remove("on"); return; }
+  const w=a ? WORKS[+(a.dataset.i ?? a.closest("[data-i]").dataset.i)] : WORKS[wi];
+  tip.querySelector(".t").textContent=w.title;
+  tip.querySelector(".c").textContent=(ph && (ph.classList.contains("vid")||ph.classList.contains("hasvid"))) ? "▶ PLAY FILM" : (w.type||w.role);
+  // 화면 오른쪽 끝에서는 커서 왼쪽으로
+  const flip = e.clientX + tip.offsetWidth + 30 > innerWidth;
+  tip.style.transform=`translate(${flip? e.clientX-tip.offsetWidth-14 : e.clientX+18}px,${e.clientY+18}px)`;
+  tip.classList.add("on");
+});
+document.addEventListener("mouseleave",()=>tip.classList.remove("on"));
+document.addEventListener("click",()=>tip.classList.remove("on"),true);
+
+/* 아래 번호에 마우스를 올리면 그 작품 첫 사진 미리보기 */
+const peek=$("peek");
+$("pnav").addEventListener("mouseover",e=>{
+  const a=e.target.closest("a"); if(!a) return;
+  const i=+a.dataset.i, img=WORKS[i].images[0];
+  peek.innerHTML=`<span class="ph" style="aspect-ratio:${img.ratio}">${media(img,i)}</span>`;
+  peek.style.left=(a.offsetLeft)+"px";
+  peek.style.bottom=($("pnav").offsetHeight+6)+"px";
+  peek.classList.add("on");
+});
+$("pnav").addEventListener("mouseleave",()=>peek.classList.remove("on"));
+let wi=0, pi=0;
+const wtrack=$("wtrack");
+let wx=0, wtx=0, offs=[], wmax=0;          // 현재 위치, 목표 위치, 사진별 위치, 끝 위치
+function renderWork(){
+  const w=WORKS[wi];
+  $("wNo").textContent=pad(wi+1);
+  $("wTitle").textContent=w.title;
+  $("wDesc").textContent=w.desc.replace(/\s*\n\s*/g," ");   // 줄바꿈 없이 사진 너비만큼 길게
+  // 깔끔한 배치: 모든 사진을 같은 높이로 세로 가운데 정렬, 간격도 일정하게
+  //  - 높이는 첫 사진이 화면 오른쪽 절반에 딱 맞는 크기 기준
+  const W=innerWidth, VH=innerHeight, mobile=W<=720;
+  const half=mobile? W-12 : W/2;
+  const H=Math.min(VH*(mobile?.5:.62), (half-24)/w.images[0].ratio);
+  const GAP=mobile? 12 : Math.round(W*.025);
+  wtrack.style.transform=`translate3d(0,0,0)`;
+  // 대표 사진 한 장만. 영상이 있는 작품은 사진을 누르면 전체화면으로 영상 재생
+  const img=w.images[0];
+  const cards=[`<span class="ph main${w.video?" hasvid":""}" style="width:${H*img.ratio}px;height:${H}px">${media(img,wi)}</span>`];
+  // 끝에 VIEW DETAIL 칸 → 누르면 오른쪽 절반에 상세 칸이 나옴
+  if(w.images.length>1) cards.push(
+      `<a class="vdetail" href="#" style="height:${H}px;margin-left:${GAP}px"><span>VIEW DETAIL →</span></a>`);
+  wtrack.innerHTML=cards.join("");
+  offs=[...wtrack.children].map(c=>c.offsetLeft);
+  const last=wtrack.lastElementChild;
+  if(!mobile){ const fw=wtrack.firstElementChild.offsetWidth; wtrack.style.left=Math.round((W-fw)/2)+"px";
+    wmax=Math.max(0, offs[offs.length-1] + (last.offsetWidth-fw)/2); }
+  else { wtrack.style.left=""; wmax=Math.max(0, offs[offs.length-1] + last.offsetWidth - half); }
+  wmax=0;                                // 화면 고정: 휠·드래그·키로 옆으로 안 움직임
+  wx=wtx=0;
+  placeDesc();
+  updCount();
+  document.querySelectorAll("#pnav a").forEach((a,i)=>a.classList.toggle("cur",i===wi));
+}
+// 설명을 대표 사진 바로 아래, 사진 왼쪽 끝·너비에 맞춰 배치 (폰은 원래 자리)
+function placeDesc(){                           // 설명은 원래 자리(왼쪽 아래), 폭은 사진 왼쪽 끝까지
+  const d=$("wDesc"), m=wtrack.querySelector(".ph.main");
+  d.classList.remove("under"); d.style.left=d.style.top="";
+  // 왼쪽 끝 ~ 대표 사진 왼쪽 끝까지만 (사진 시작선에서 줄바꿈)
+  if(!m || innerWidth<=720){ d.style.width=""; return; }
+  d.style.width=Math.max(120, m.getBoundingClientRect().left - d.getBoundingClientRect().left - 20)+"px";
+}
+function updCount(){
+  let k=0; offs.forEach((o,i)=>{ if(o<=wx+40) k=i; });
+  if(wx>=wmax-2) k=offs.length-1;
+  pi=k;
+}
+/* 영상 칸: 누르기 전엔 표지만 → 누르면 그 자리에서 재생 (누르기 전엔 영상을 전혀 불러오지 않아 가벼움) */
+function embedUrl(u){
+  let m=u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/);
+  if(m) return null;                 // 유튜브: 새 탭에서 열기 (공유 링크 페이지에서는 다른 사이트 플레이어를 넣을 수 없음)
+  m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if(m) return null;                 // 비메오도 새 탭에서
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(u)) return "file";
+  return null;                       // 그 외 사이트는 새 탭으로 열기
+}
+wtrack.addEventListener("click",e=>{
+  if(e.target.closest(".vdetail")){             // VIEW DETAIL: 나머지 사진 펼치고 두 번째 사진으로 이동
+    e.preventDefault(); e.stopPropagation();
+    openDetail(); return;
+  }
+  const mp=e.target.closest(".ph.hasvid");
+  if(mp){ e.preventDefault(); e.stopPropagation(); playFull(WORKS[wi].video); return; }
+  const v=e.target.closest(".vid"); if(!v) return;
+  if(v.classList.contains("playing")){   // 재생 중: 링크·사진 넘김 막고, 전체화면 버튼만 처리
+    e.preventDefault(); e.stopPropagation();
+    if(e.target.closest(".fs")) toggleFull(v);
+    return;
+  }
+  const u=v.getAttribute("href"), em=embedUrl(u);
+  if(!em) return;                    // 새 탭으로 (기본 링크 동작)
+  e.preventDefault(); e.stopPropagation();
+  v.classList.add("playing");
+  v.innerHTML = em==="file"
+    ? `<video src="${u}" autoplay controls playsinline></video>`
+    : `<iframe src="${em}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  v.insertAdjacentHTML("beforeend",`<button class="fs" type="button">⛶ FULLSCREEN</button>`);
+});
+// 전체화면: 버튼 · 영상 더블클릭 · F 키
+// 영상을 화면 전체를 덮는 검은 판(#vfull)으로 꺼내고, 브라우저가 허락하면 진짜 전체화면까지 들어감.
+// (브라우저가 전체화면을 막아도 창 전체로는 항상 크게 보임)
+const vfull=document.createElement("div");
+vfull.id="vfull";
+vfull.innerHTML=`<button class="x" type="button">✕ CLOSE</button>`;
+document.body.appendChild(vfull);
+let vHome=null;                                   // 영상이 원래 있던 칸
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function openFull(card){
+  const m=card.querySelector("video,iframe"); if(!m) return;
+  vHome=card; vfull.insertBefore(m, vfull.firstChild); vfull.classList.add("on");
+  document.documentElement.style.overflow="hidden";
+  if(m.tagName==="VIDEO") m.play().catch(()=>{});
+  const r=vfull.requestFullscreen||vfull.webkitRequestFullscreen;
+  if(r){ try{ const pr=r.call(vfull); pr&&pr.catch&&pr.catch(()=>{}); }catch(_){} }
+}
+function closeFull(){
+  if(!vfull.classList.contains("on")) return;
+  const m=vfull.querySelector("video,iframe");
+  if(m && vHome && vHome.isConnected){
+    vHome.insertBefore(m, vHome.firstChild);
+    if(m.tagName==="VIDEO") m.play().catch(()=>{});
+  } else if(m) m.remove();
+  vfull.classList.remove("on"); vHome=null;
+  document.documentElement.style.overflow="";
+  if(fsEl()) (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+}
+/* VIEW DETAIL 칸 내용: PDF와 같은 상세 페이지 (01 1984 · 02 AKAI · 03 INSERT COIN 순서) */
+const DW="images/w/";
+const DETAILS=[
+{ id:"1984", no:"01", title:"1984", type:"3D Title Sequence", typeKo:"3D 타이틀 시퀀스", date:"2026-11-30", dateDot:"2026. 11. 30",
+  tools:["Cinema 4D","Octane Render","After Effects","Midjourney","Higgsfield"],
+  hero:DW+"1984/hero-1.jpg", film:"videos/1984.mp4", poster:"images/1984/02.jpg",
+  overview:["조지 오웰의 소설 《1984》를 바탕으로, 감시와 정보 통제가 일상이 된 사회를 표현한 3D 타이틀 시퀀스입니다.",
+            "원작 속 극단적인 디스토피아는 개인의 정보와 행동이 끊임없이 기록되고 관찰되는 오늘날의 현실과도 맞닿아 있습니다. 이러한 문제의식을 바탕으로 원작의 세계관을 상징적 오브제를 통해 시각적으로 재해석했습니다."],
+  overImg:DW+"1984/over-1.jpg",
+  concept:[["Surveillance","감시","(1) 빅브라더 · CCTV","모든 일상을 관찰하는 시선, 감시의 일상화"],
+           ["Manipulation","조작","(2) 기록부 · 기록물","권력에 의해 재구성되는 기록, 진실의 왜곡"],
+           ["Resistance","저항","(3) 일기장 · 유리문진","자신의 진실을 남기는 기록, 개인의 저항"],
+           ["Control","통제","(4) 고문실 101","사실과 신념마저 지배하는 권력, 사고의 통제"]],
+  conceptImgs:[1,2,3,4].map(k=>DW+`1984/concept-${k}.jpg`),
+  conceptNote:"원작의 핵심 오브제를 중심으로 장면을 구성했으며, 감시·조작·저항·통제로 이어지는 흐름을 통해 개인의 자유와 사고가 체제에 의해 억압되는 과정을 시각적으로 표현했습니다.",
+  pages:[
+    {h:"Style frame", c:4, imgs:[1,2,3,4,5,6,7,8,9,10,11,12].map(k=>DW+`1984/style-${k}.jpg`)},
+    {h:"Breakdown", c:2, w:"calc(var(--u)*1416)", g:"0px", imgs:[1,2,3,4].map(k=>DW+`1984/break-${k}.jpg`), caps:["(1) Wireframe","(2) Modeling","(3) Lighting","(4) Final Render"]},
+    {h:"Graphic Applications", c:2, cm:1, r:"auto", fit:"contain", imgs:[DW+"1984/apps-1.jpg",DW+"1984/apps-2.jpg"], ratios:["4/3","4/3"]},
+  ],
+  credits:[["Concept & Art Direction","Kim Ji Yeon"],["Production Tool","Cinema 4D / Adobe After Effects"],["Based on the Novel","1984\nby George Orwell"],["Music","Nicholas Britell - Succession"],["","2026 Graduation\nExhibition"]],
+  endImg:DW+"1984/end-1.jpg", endW:"calc(var(--u)*800)" },
+
+{ id:"akai", no:"02", title:"AKAI", type:"AI Film", typeKo:"AI 영상", date:"2026-11-30", dateDot:"2026. 11. 30",
+  tools:["After Effects","Midjourney","Higgsfield"],
+  hero:DW+"akai/hero-1.jpg", film:"videos/akai.mp4", poster:"images/akai/02.jpg",
+  overview:["구미호 설화와 학교 괴담을 바탕으로, 현대 사회의 AI 의존 문제를 재해석한 시네마틱 영상입니다.",
+            "붉은 책을 통해 문제를 해결하던 주인공이 점차 스스로 생각하고 선택하는 능력을 잃어가는 과정을 그립니다. 이를 통해 AI가 제공하는 편리함이 어떻게 의존으로 이어지는지를 보여줍니다."],
+  overImg:DW+"akai/over-library.webp",
+  conceptSingle:{img:DW+"akai/concept-1.jpg", text:"‘AKAI’는 일본어로 ‘붉다’를 뜻하는 ‘赤い(あかい)’에서 유래한 이름입니다.\n붉은색이 지닌 매혹과 위험의 이중적인 의미를 통해, 친숙한 모습 뒤에 감춰진 낯선 존재를 암시합니다."},
+  pages:[
+    {h:"Style frame", c:4, imgs:[1,2,3,4,5,6,7,8,9].map(k=>DW+`akai/style-${k}.jpg`).concat([DW+"akai/hero-1.jpg",DW+"akai/style-10.jpg",DW+"akai/style-11.jpg"])},
+    {h:"Character Sheet", c:2, cm:1, r:"3/2", imgs:[DW+"akai/chars-1.jpg",DW+"akai/chars-2.jpg"]},
+    {h:"Exhibition", c:2, cm:1, w:"calc(var(--u)*1300)", g:"calc(var(--u)*60)", imgs:[DW+"akai/exhib-1.jpg",DW+"akai/exhib-2.jpg"], ratios:["513/744","906/679"], cols:"513fr 906fr"},
+  ],
+  credits:[["Concept & Art Direction","Kim Ji Yeon"],["AI Video Generation","Higgsfield AI"],["Production Tool","Higgsfield AI / Adobe After Effects"],["","2026 Graduation\nExhibition"]],
+  endImg:DW+"akai/end-1.jpg", endW:"calc(var(--u)*708)" },
+
+{ id:"insert-coin", no:"03", title:"INSERT COIN", type:"3D Motion", typeKo:"3D 모션", date:"2025-06-01", dateDot:"2026. 11. 30",
+  tools:["Cinema 4D","Octane Render","After Effects"],
+  hero:DW+"insert-coin/hero-1.jpg", film:"",
+  overview:["동전을 넣어야만 잠깐 흔들리는 어린이용 오락 기계, 코인 라이드(kiddie ride)를 소재로 한 3D 애니메이션입니다.",
+            "오락실 구석에 갇혀 움직이지 못하던 코인 라이드가 동전 하나로 진짜 자동차처럼 깨어나, 오락실을 벗어나 네온빛 레이싱 트랙을 질주합니다. 작은 시작이 큰 변화를 만들어내고, 멈춰 있던 꿈과 상상이 질주를 시작한다는 메시지를 담았습니다."],
+  overImg:DW+"insert-coin/over-1.jpg",
+  concept:[["Coin","동전","(1) 굴러가는 동전","오락실 위를 구르며 모든 변화의 시작"],
+           ["Insert","투입","(2) 동전 투입구","슬롯 속으로 빨려 들어가는 GAME START의 순간"],
+           ["Transform","변신","(3) 코인 라이드","흔들리기만 하던 기계가 진짜 자동차로 변형"],
+           ["Ride","질주","(4) 레이싱 트랙","기계적 한계를 깨고 네온빛 트랙으로 질주"]],
+  conceptImgs:[1,2,3,4].map(k=>DW+`insert-coin/concept-${k}.jpg`),
+  conceptNote:"레트로 아케이드 감성의 오락실에서 다이나믹한 레이싱 액션으로 전환되는 흐름을 통해 ‘코인 → 게임 시작 → 변신’으로 이어지는 각성의 순간을 시각적으로 표현했습니다.",
+  pages:[
+    {h:"Style frame", c:2, cm:1, w:"calc(var(--u)*1680)", g:"calc(var(--u)*20)", r:"830/430", imgs:[1,2,3,4].map(k=>DW+`insert-coin/style-${k}.jpg`)},
+    {h:"Modeling", c:3, cm:1, g:"calc(var(--u)*10)", r:"631/363", imgs:[1,2,3].map(k=>DW+`insert-coin/model-${k}.jpg`), caps:["(1) Modeling","(2) Modeling Detail","(3) Arcade Modeling"]},
+  ],
+  credits:[["Concept & Art Direction","Kim Ji Yeon"],["Production Tool","Cinema 4D / Adobe After Effects"],["","2026 Graduation\nExhibition"]],
+  endImg:DW+"insert-coin/end-1.jpg", endW:"calc(var(--u)*867)" },
+];
+
+const du=v=>v?String(v).replace(/var\(--u\)/g,"(100cqw / 1920)"):"";       // PDF 1920px 기준 크기를 칸 너비에 맞게
+const desc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function detailHTML(D){
+  const concept = D.concept
+    ? `<div class="dcards">${D.concept.map((c,k)=>`<div class="dcard"><div class="dim"><img src="${D.conceptImgs[k]}" alt="" loading="lazy"><b>${desc(c[0])}<span>${desc(c[1])}</span></b></div>
+        <p><em>${desc(c[2])}</em><br>${desc(c[3])}</p></div>`).join("")}</div><p class="dnote">${desc(D.conceptNote)}</p>`
+    : `<div class="dsingle"><img src="${D.conceptSingle.img}" alt="" loading="lazy"><p>${desc(D.conceptSingle.text).replace(/\n/g,"<br>")}</p></div>`;
+  const page=pg=>`<section${/style/i.test(pg.h)?' class="zoom"':''}><h3>${desc(pg.h)}</h3>
+    <div class="dg" style="--c:${pg.c};${pg.w?`width:${du(pg.w)};`:""}${pg.g?`gap:${du(pg.g)};`:""}${pg.cols?`grid-template-columns:${pg.cols};`:""}">
+    ${pg.imgs.map((src,k)=>{ const r=pg.ratios?pg.ratios[k]:(pg.r||"16/9");
+      return `<figure><img src="${src}" alt="" loading="lazy" style="aspect-ratio:${r};${pg.fit?"object-fit:contain":""}">${pg.caps?`<figcaption>${desc(pg.caps[k])}</figcaption>`:""}</figure>`;}).join("")}
+    </div></section>`;
+  return `<div class="dtopw"><img class="dtop" src="${D.overImg}" alt=""></div>
+    <section><h3>Overview</h3>${D.overview.map(t=>`<p class="dp">${desc(t)}</p>`).join("")}</section>
+    <section><h3>Concept</h3>${concept}</section>
+    ${D.pages.map(page).join("")}
+    <section class="dcred"><img src="${D.endImg}" alt="" loading="lazy" style="width:${du(D.endW)}">
+      <dl>${D.credits.map(c=>`${c[0]?`<dt>${desc(c[0])}</dt>`:"<dt>&nbsp;</dt>"}<dd>${desc(c[1]).replace(/\n/g,"<br>")}</dd>`).join("")}
+      <dd style="margin-top:6px"><a href="mailto:gezeyon@naver.com">gezeyon@naver.com</a></dd></dl></section>`;
+}
+function openDetail(){                            // 오른쪽 절반 상세 칸 (대표 사진 외 나머지 사진)
+  const w=WORKS[wi];
+  const D=DETAILS[wi];
+  if(D){ $("din").innerHTML=detailHTML(D); $("din").classList.add("pdf"); }
+  else { $("din").classList.remove("pdf"); $("din").innerHTML=`<div class="dno">${pad(wi+1)}</div><h2>${w.title}</h2>
+    <p class="dd">${w.desc.replace(/\n/g," ")}</p>
+    <div class="dimgs">${w.images.slice(1).filter(im=>im.src).map(im=>`<img src="${im.src}" alt="" loading="lazy">`).join("")}</div>`; }
+  $("detail").scrollTop=0;
+  revealDetail();
+  splitMain(true);
+  $("detail").classList.add("on"); $("dshade").classList.add("on"); $("detail").setAttribute("aria-hidden","false");
+}
+// 상세 칸: 스크롤해서 보이는 순간 하나씩 떠오름
+let dIO=null;
+function revealDetail(){
+  if(dIO) dIO.disconnect();
+  const els=q("#din h3, #din .dp, #din .dnote, #din .dcard, #din .dg figure, #din .dsingle > *, #din .dcred > *, #din .dimgs img, #din h2, #din .dd");
+  const row=new Map();
+  els.forEach(el=>{ el.classList.add("rv");
+    const p=el.parentElement, k=(row.get(p)||0); row.set(p,k+1);
+    el.style.transitionDelay=Math.min(k,8)*70+"ms"; });          // 같은 줄 사진은 살짝씩 늦게
+  dIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("seen"); dIO.unobserve(e.target);} }),
+    {root:$("detail"), rootMargin:"0px 0px -8% 0px"});
+  els.forEach(el=>dIO.observe(el));
+}
+function splitMain(on){                           // 상세 칸이 열리면 대표 사진이 왼쪽 절반 가운데로 이동
+  const m=wtrack.querySelector(".ph.main"); if(!m) return;
+  const W=innerWidth, mobile=W<=720;
+  if(!m.dataset.w){ m.dataset.w=m.offsetWidth; m.dataset.h=m.offsetHeight; }
+  const fw=+m.dataset.w, fh=+m.dataset.h;
+  const ease="cubic-bezier(.2,.8,.2,1)";
+  wtrack.style.transition=`left .45s ${ease}`;
+  m.style.transition=`width .45s ${ease},height .45s ${ease}`;
+  wtrack.classList.toggle("split",on);
+  if(on && !mobile){
+    const k=Math.min(1,(W/2-48)/fw);
+    m.style.width=fw*k+"px"; m.style.height=fh*k+"px";
+    wtrack.style.left=Math.round((W/2-fw*k)/2+wx)+"px";
+  } else {
+    m.style.width=fw+"px"; m.style.height=fh+"px";
+    if(!mobile) wtrack.style.left=Math.round((W-fw)/2)+"px";
+  }
+  setTimeout(()=>{ wtrack.style.transition=""; },500);
+}
+function closeDetail(){
+  splitMain(false);
+  $("detail").classList.remove("on"); $("dshade").classList.remove("on"); $("detail").setAttribute("aria-hidden","true");
+}
+function playFull(u){                             // 대표 사진 클릭 → 바로 전체화면 재생
+  if(!u) return;
+  if(embedUrl(u)!=="file"){ window.open(u,"_blank","noopener"); return; }
+  closeFull();
+  const v=document.createElement("video");
+  v.src=u; v.controls=true; v.autoplay=true; v.playsInline=true;
+  vHome=null; vfull.insertBefore(v, vfull.firstChild); vfull.classList.add("on");
+  document.documentElement.style.overflow="hidden";
+  v.play().catch(()=>{});
+  const r=vfull.requestFullscreen||vfull.webkitRequestFullscreen;
+  if(r){ try{ const pr=r.call(vfull); pr&&pr.catch&&pr.catch(()=>{}); }catch(_){} }
+}
+function toggleFull(card){ vfull.classList.contains("on") ? closeFull() : openFull(card); }
+vfull.querySelector(".x").addEventListener("click",closeFull);
+document.querySelector("#detail .dx").addEventListener("click",closeDetail);
+$("dshade").addEventListener("click",closeDetail);
+/* 스타일 프레임 크게 보기 */
+let lbList=[], lbI=0;
+function lbShow(i){ lbI=(i+lbList.length)%lbList.length; const lb=$("lb");
+  lb.querySelector("img").src=lbList[lbI]; lb.querySelector(".lc").textContent=`${lbI+1} / ${lbList.length}`; }
+function lbOpen(imgs,i){ lbList=imgs; lbShow(i); $("lb").classList.add("on"); }
+function lbClose(){ $("lb").classList.remove("on"); }
+$("din").addEventListener("click",e=>{ const im=e.target.closest(".zoom img"); if(!im) return;
+  const all=[...im.closest(".zoom").querySelectorAll("img")]; lbOpen(all.map(x=>x.src), all.indexOf(im)); });
+$("lb").addEventListener("click",e=>{
+  if(e.target.closest(".lp")) return lbShow(lbI-1);
+  if(e.target.closest(".ln")) return lbShow(lbI+1);
+  lbClose(); });
+addEventListener("keydown",e=>{ if(!$("lb").classList.contains("on")) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  if(e.key==="Escape") lbClose(); else if(e.key==="ArrowRight") lbShow(lbI+1); else if(e.key==="ArrowLeft") lbShow(lbI-1); },true);
+addEventListener("keydown",e=>{ if(e.key==="Escape" && $("detail").classList.contains("on")){ e.stopImmediatePropagation(); closeDetail(); } },true);
+vfull.addEventListener("dblclick",e=>{ if(e.target.tagName==="VIDEO") closeFull(); });
+// 진짜 전체화면에서 Esc로 나오면 검은 판도 같이 닫기
+const onFsChange=()=>{ if(!fsEl() && vfull.classList.contains("on")) closeFull(); };
+document.addEventListener("fullscreenchange",onFsChange);
+document.addEventListener("webkitfullscreenchange",onFsChange);
+wtrack.addEventListener("dblclick",e=>{
+  const v=e.target.closest(".vid.playing"); if(v){ e.preventDefault(); toggleFull(v); }
+});
+const stopVideo=()=>{ closeFull(); const v=wtrack.querySelector(".vid.playing");
+  if(v){ v.classList.remove("playing"); v.innerHTML="<span>▶ PLAY FILM</span>"; } };
+const clampW=v=>Math.max(0,Math.min(wmax,v));
+const isWork=()=>$("work").classList.contains("open");
+// 마우스 휠·트랙패드: 아래로 내리면 옆으로
+$("work").addEventListener("wheel",e=>{
+  e.preventDefault();
+  wtx=clampW(wtx + e.deltaY + e.deltaX);
+},{passive:false});
+// 터치 스와이프
+let tx0=null;
+$("work").addEventListener("touchstart",e=>{ tx0=[e.touches[0].clientX,e.touches[0].clientY]; },{passive:true});
+$("work").addEventListener("touchmove",e=>{
+  if(!tx0) return;
+  const t=e.touches[0], dx=tx0[0]-t.clientX, dy=tx0[1]-t.clientY;
+  wtx=clampW(wtx+dx+dy); tx0=[t.clientX,t.clientY];
+},{passive:true});
+// 클릭/방향키: 다음·이전 사진으로 이동
+const goPhoto=d=>{ const k=Math.max(0,Math.min(offs.length-1,pi+d)); wtx=clampW(offs[k]); };
+$("stage").addEventListener("dragstart",e=>e.preventDefault());
+addEventListener("keydown",e=>{
+  if(vfull.classList.contains("on")){              // 전체화면 중: Esc·F 로 닫기
+    if(e.key==="Escape"||e.key==="f"||e.key==="F"){ e.preventDefault(); closeFull(); }
+    return;
+  }
+  if(!isWork()) return;
+  const pv=wtrack.querySelector(".vid.playing");
+  if(pv && (e.key==="f"||e.key==="F")) { toggleFull(pv); return; }
+  if(e.key==="ArrowRight"||e.key==="ArrowDown") goPhoto(1);
+  if(e.key==="ArrowLeft"||e.key==="ArrowUp") goPhoto(-1);
+  if(e.key==="Escape") pixelGo("works");
+});
+(function wtick(){
+  if(isWork()){
+    wx+=(wtx-wx)*.12;
+    wtrack.style.transform=`translate3d(${-wx}px,0,0)`;
+    updCount();
+  }
+  requestAnimationFrame(wtick);
+})();
+// 창 크기가 바뀌면 다시 배치 (단, 전체화면 중이거나 영상 재생 중이면 영상이 끊기지 않게 그대로 둠)
+addEventListener("resize",()=>{
+  if(!isWork() || document.fullscreenElement || document.webkitFullscreenElement) return;
+  if(wtrack.querySelector(".vid.playing")) return;
+  renderWork();
+});
+
+/* ---------- 라우팅 ---------- */
+const pages={works:$("works"),work:$("work"),about:$("about")};
+/* 화면별 등장 애니메이션 */
+function playIn(list, base=0, step=90){
+  list.forEach(([el,kind],k)=>{ if(!el) return;
+    el.classList.remove("in","clip","fade"); void el.offsetWidth;
+    el.style.setProperty("--d",(base+k*step)+"ms");
+    el.style.setProperty("--r",(kind==="clip"? (k%2? 2.5:-2.5) : 0)+"deg");
+    el.classList.add("in"); if(kind) el.classList.add(kind); });
+}
+const q=(sel,root=document)=>[...root.querySelectorAll(sel)];
+// 다 끝나면 애니메이션 표시를 지움 (안 지우면 '상세 칸 열면 설명 숨김' 같은 기존 효과를 덮어버림)
+document.addEventListener("animationend",e=>{ const t=e.target; if(t.classList && t.classList.contains("in")) t.classList.remove("in","clip","fade"); });
+function enter(name){
+  if(name==="works"){
+    const cards=q(".wcard");
+    playIn(cards.map(c=>[c.querySelector(".wimg"),"clip"]),0,140);
+    playIn(cards.map(c=>[c.querySelector(".wmeta")]),350,140);
+  } else if(name==="work"){
+    playIn([[$("wNo")],[$("wTitle")]],0,80);
+    playIn([[wtrack.querySelector(".ph.main"),"clip"]],120);
+    playIn([[wtrack.querySelector(".vdetail"),"fade"],[$("wDesc"),"fade"],[$("pnav"),"fade"]],650,100);
+  } else if(name==="about"){
+    playIn(q(".ab-intro p").map(e=>[e]),0,110);
+    playIn(q(".ab-info dt, .ab-info dd").map(e=>[e]),200,45);
+  }
+}
+function go(name,i,p){
+  tip.classList.remove("on");
+  stopVideo();                       // 다른 화면으로 가면 영상 정지
+  closeDetail();
+  if(name==="work"){ wi=+i||0; pi=+p||0; if(WORKS[wi].video && pi>=1) pi++; }   // 영상 칸(2번째) 만큼 한 칸 밀기
+  document.body.dataset.page=name;
+  Object.entries(pages).forEach(([k,el])=>el.classList.toggle("open",k===name));
+  if(name==="work") renderWork();
+  document.querySelectorAll("header .nav [data-go]").forEach(a=>a.classList.toggle("active",
+    a.dataset.go===name || (a.dataset.go==="works" && name==="work")));
+  if(name==="works") $("works").scrollTop=0;
+  $("bigname").style.display = name==="home"?"flex":"none";
+  enter(name);
+  try{ history.replaceState(null,"", name==="home"?location.pathname : name==="work"?`#work-${pad(wi+1)}`:"#"+name); }catch(_){}
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-go]"); if(!a) return;
+  e.preventDefault(); pixelGo(a.dataset.go, a.dataset.i, a.dataset.p);
+});
+function pixelGo(name,i,p){
+  go(name,i,p);
+  if(name==="home") drop();
+}
+const h=location.hash.slice(1), m=h.match(/^work-(\d+)$/);
+m ? go("work", Math.min(WORKS.length, +m[1])-1) : pixelGo(pages[h]&&h!=="work"?h:"home");
+</script>
+</body>
+</html>
